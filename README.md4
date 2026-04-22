@@ -1,0 +1,125 @@
+ Self-Pruning Neural Network (Learnable Sparsity)
+
+> A PyTorch-based implementation of a neural network that **automatically learns which weights to remove during training**, without any manual pruning.
+
+---
+
+ Overview
+
+Traditional pruning removes weights **after training**, but this project enables the model to **learn sparsity during training itself**.
+
+Each weight is paired with a learnable gate:
+
+```
+W_pruned = W × sigmoid(G)
+```
+
+* Gate → 0 → weight removed
+* Gate → 1 → weight retained
+
+---
+
+ Key Contributions
+
+Designed a custom `PrunableLinear` layer with learnable gates
+Introduced **L1-based sparsity loss** to encourage pruning
+Implemented **gradual pruning schedule** for stable learning
+Added **early stopping** to prevent overfitting
+Evaluated **accuracy vs sparsity trade-off**
+Visualized **gate distributions**
+
+---
+
+ Model Architecture
+
+* Input: 32×32×3 (CIFAR-10 images)
+* Fully Connected Network:
+
+  * 3072 → 256 → 128 → 10
+* Activation: ReLU
+* Pruning applied at every layer
+
+---
+
+## 📊 Experiment Insight
+
+The model demonstrates a clear trade-off between **accuracy and sparsity**:
+
+* Lower sparsity strength → higher accuracy, fewer weights removed
+* Moderate sparsity strength → balanced performance
+* Higher sparsity strength → more aggressive pruning, reduced accuracy
+
+---
+
+## ⚙️ Training Strategy
+
+* Optimizer: Adam
+* Loss Function:
+
+  ```
+  Total Loss = Classification Loss + λ × Sparsity Loss
+  ```
+* Gradual increase in λ over epochs
+* Early stopping (patience = 3)
+
+---
+
+Visualization
+
+The model generates a histogram of gate values:
+
+* Values near 0 → pruned weights
+* Values near 1 → important weights
+
+---
+ Installation
+
+```
+pip install torch torchvision matplotlib
+```
+
+---
+
+Run the Project
+
+```
+python main.py
+```
+
+---
+
+ Project Structure
+
+```
+self_pruning_nn/
+│
+├── main.py        # Runs experiments with multiple λ values
+├── model.py       # Custom prunable layers
+├── train.py       # Training loop + dataset
+├── utils.py       # Metrics, evaluation, visualization
+```
+
+---
+Skills Demonstrated
+
+* Deep Learning (PyTorch)
+* Model Compression & Pruning
+* Regularization Techniques
+* Experiment Design
+* Performance Trade-off Analysis
+
+---
+
+Future Work
+
+* Replace FC layers with CNN-based pruning
+* Compare with magnitude-based pruning
+* Deploy compressed models on edge devices
+* Integrate with quantization
+
+---
+
+ Author
+
+**Anshika Gupta**
+AI/ML Enthusiast | Data Science | Deep Learning
