@@ -4,7 +4,7 @@
 
 ---
 
- Overview
+Overview
 
 Traditional pruning removes weights **after training**, but this project enables the model to **learn sparsity during training itself**.
 
@@ -19,7 +19,7 @@ W_pruned = W × sigmoid(G)
 
 ---
 
- Key Contributions
+Key Contributions
 
 Designed a custom `PrunableLinear` layer with learnable gates
 Introduced **L1-based sparsity loss** to encourage pruning
@@ -41,7 +41,7 @@ Visualized **gate distributions**
 
 ---
 
-## 📊 Experiment Insight
+Experiment Insight
 
 The model demonstrates a clear trade-off between **accuracy and sparsity**:
 
@@ -51,7 +51,7 @@ The model demonstrates a clear trade-off between **accuracy and sparsity**:
 
 ---
 
-## ⚙️ Training Strategy
+Training Strategy
 
 * Optimizer: Adam
 * Loss Function:
